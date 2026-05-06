@@ -1,0 +1,49 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 装饰背景 -->
+  <view class="bg-decoration">
+    <view class="star star-1">✦</view>
+    <view class="star star-2">✧</view>
+    <view class="star star-3">✦</view>
+    <view class="star star-4">✧</view>
+    <view class="star star-5">✦</view>
+  </view>
+
+  <!-- 标题区域 -->
+  <view class="header">
+    <view class="palm-icon">🖐️</view>
+    <view class="title">{{motto}}</view>
+    <view class="subtitle">{{desc}}</view>
+  </view>
+
+  <!-- 手掌引导图 -->
+  <view class="palm-guide">
+    <view class="guide-circle">
+      <view class="guide-text">将手掌放于此处</view>
+    </view>
+  </view>
+
+  <!-- 拍摄提示 -->
+  <view class="tips-section">
+    <view class="tips-title">📸 拍摄指南</view>
+    <view class="tip-item" wx:for="{{tips}}" wx:key="index">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 按钮区 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="onTakePhoto" disabled="{{loading}}">
+      <text wx:if="{{!loading}}">📷 拍照看手相</text>
+      <text wx:else>🔮 AI解读中...</text>
+    </button>
+    <button class="btn-secondary" bindtap="onChooseFromAlbum" disabled="{{loading}}">
+      🖼️ 从相册选择
+    </button>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    ⚠️ 本结果由AI生成，仅供娱乐参考
+  </view>
+</view>

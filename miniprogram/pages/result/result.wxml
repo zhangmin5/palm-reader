@@ -1,0 +1,62 @@
+<!-- 结果页 -->
+<view class="result-page" wx:if="{{loaded}}">
+  <!-- 顶部卡片：缩略图 + 总评 -->
+  <view class="header-card">
+    <image wx:if="{{result.imageUrl}}" class="thumb" src="{{result.imageUrl}}" mode="aspectFill" />
+    <view class="header-info">
+      <view class="overall-label">综合评分</view>
+      <view class="score-num">{{overallScore}}</view>
+      <view class="stars">
+        <text wx:for="{{stars}}" wx:key="index" class="star">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分析卡片列表 -->
+  <view class="section-card {{item.showAnim ? 'slide-in' : ''}}"
+        wx:for="{{sections}}"
+        wx:key="key"
+        style="border-left: 6rpx solid {{item.color}};">
+    <view class="card-header">
+      <text class="card-icon">{{item.icon}}</text>
+      <view class="card-title-group">
+        <text class="card-title">{{item.label}}</text>
+        <text class="card-subtitle">{{item.subtitle}}</text>
+      </view>
+      <view class="card-score" style="color:{{item.color}}">{{item.score}}分</view>
+    </view>
+    <view class="card-body">
+      <text class="card-summary">{{item.summary}}</text>
+      <text wx:if="{{item.detail}}" class="card-detail">{{item.detail}}</text>
+    </view>
+    <!-- 分数条 -->
+    <view class="score-bar-bg">
+      <view class="score-bar-fill" style="width:{{item.score}}%; background:{{item.color}};"></view>
+    </view>
+  </view>
+
+  <!-- 综合运势 -->
+  <view class="summary-card" wx:if="{{result.overallSummary}}">
+    <view class="summary-title">🌟 综合运势</view>
+    <text class="summary-text">{{result.overallSummary}}</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <button class="btn-share" open-type="share">
+      📤 分享给朋友
+    </button>
+    <button class="btn-retake" bindtap="onRetake">
+      📷 重新测试
+    </button>
+  </view>
+
+  <!-- 免责 -->
+  <view class="disclaimer">⚠️ 本结果由AI生成，仅供娱乐参考</view>
+</view>
+
+<!-- 加载态 -->
+<view class="loading-state" wx:if="{{!loaded}}">
+  <view class="loading-icon">🔮</view>
+  <text>正在生成你的手相报告...</text>
+</view>

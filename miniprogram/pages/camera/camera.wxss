@@ -1,0 +1,127 @@
+/* 拍照页样式 */
+.camera-page {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  position: relative;
+}
+
+/* 相机全屏 */
+.camera-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* 手掌引导框 */
+.palm-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.palm-guide-oval {
+  width: 520rpx;
+  height: 600rpx;
+  border: 4rpx dashed rgba(230, 180, 34, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 40rpx;
+  animation: guidePulse 2.5s ease-in-out infinite;
+}
+@keyframes guidePulse {
+  0%, 100% { border-color: rgba(230, 180, 34, 0.3); }
+  50% { border-color: rgba(230, 180, 34, 0.7); }
+}
+.guide-hint {
+  color: #e6b422;
+  font-size: 28rpx;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+/* 底部工具栏 */
+.toolbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 240rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 快门按钮 */
+.shutter-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.shutter-inner {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.shutter-btn:active .shutter-inner {
+  transform: scale(0.85);
+}
+
+.tool-btn {
+  color: #fff;
+  font-size: 26rpx;
+  padding: 16rpx 24rpx;
+  background: rgba(255,255,255,0.15);
+  border-radius: 30rpx;
+}
+
+/* 预览模式 */
+.preview-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0f0f1a;
+}
+.preview-image {
+  flex: 1;
+  width: 100%;
+}
+.preview-toolbar {
+  display: flex;
+  gap: 24rpx;
+  padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+  background: #1a1a2e;
+}
+.btn-retake {
+  flex: 1;
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+  font-size: 30rpx;
+  border-radius: 50rpx;
+  border: 2rpx solid rgba(255,255,255,0.2);
+}
+.btn-retake::after { border: none; }
+.btn-confirm {
+  flex: 1;
+  background: linear-gradient(135deg, #e6b422, #d4a017);
+  color: #1a1a2e;
+  font-size: 30rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  border: none;
+}
+.btn-confirm::after { border: none; }

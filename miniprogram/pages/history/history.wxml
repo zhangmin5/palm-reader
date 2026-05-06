@@ -1,0 +1,35 @@
+<!-- 历史页 -->
+<view class="history-page">
+  <!-- 有记录 -->
+  <block wx:if="{{!isEmpty}}">
+    <view class="history-list">
+      <view class="history-item"
+            wx:for="{{historyList}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="onTapItem"
+            bindlongpress="onLongPressItem">
+        <image wx:if="{{item.imageUrl}}" class="item-thumb" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view wx:else class="item-thumb-placeholder">🖐️</view>
+        <view class="item-info">
+          <view class="item-date">{{item.dateStr}}</view>
+          <view class="item-summary">{{item.overallSummary || '点击查看详情'}}</view>
+        </view>
+        <view class="item-score">
+          <text class="score-val">{{item.scoreText}}</text>
+          <text class="score-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <block wx:if="{{isEmpty}}">
+    <view class="empty-state">
+      <view class="empty-icon">🔮</view>
+      <view class="empty-text">还没有分析记录</view>
+      <view class="empty-sub">拍一张手掌照片，开启你的手相之旅</view>
+      <button class="btn-go" bindtap="onGoTest">📷 去测试</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,49 @@
+<!-- 拍照页 -->
+<view class="camera-page">
+  <!-- 相机 -->
+  <camera
+    wx:if="{{!previewing}}"
+    class="camera-view"
+    device-position="{{devicePosition}}"
+    flash="{{flash}}"
+    resolution="high"
+    binderror="onCameraError"
+  >
+    <!-- 手掌引导框 -->
+    <view class="palm-overlay">
+      <view class="palm-guide-oval">
+        <view class="guide-hint">🖐️ 将手掌放入框内</view>
+      </view>
+    </view>
+
+    <!-- 底部工具栏 -->
+    <view class="toolbar">
+      <view class="tool-btn" bindtap="toggleFlash">
+        <text wx:if="{{flash === 'off'}}">⚡️关闭</text>
+        <text wx:elif="{{flash === 'on'}}">⚡️开启</text>
+        <text wx:else>⚡️自动</text>
+      </view>
+
+      <view class="shutter-btn" bindtap="takePhoto">
+        <view class="shutter-inner"></view>
+      </view>
+
+      <view class="tool-btn" bindtap="toggleCamera">
+        🔄 翻转
+      </view>
+    </view>
+  </camera>
+
+  <!-- 预览模式 -->
+  <view wx:if="{{previewing}}" class="preview-container">
+    <image class="preview-image" src="{{previewSrc}}" mode="aspectFit" />
+
+    <view class="preview-toolbar">
+      <button class="btn-retake" bindtap="retake">🔄 重拍</button>
+      <button class="btn-confirm" bindtap="confirmPhoto" disabled="{{analyzing}}">
+        <text wx:if="{{!analyzing}}">✨ 开始解读</text>
+        <text wx:else>🔮 AI分析中...</text>
+      </button>
+    </view>
+  </view>
+</view>
